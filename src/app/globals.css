@@ -1,0 +1,49 @@
+/* Global styles for Medcity template */
+/* CSS files are loaded via link tags in layout.tsx */
+/* SCSS files are imported in layout.tsx - DO NOT import SCSS here as PostCSS can't process it */
+
+/* Fix for sharp background images */
+
+.slider .slide-item {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+.slider .slide-item[style*="backgroundImage"] {
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+/* Ensure images are rendered at full quality */
+img {
+  image-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Next.js Image component quality fixes */
+img[src*="/_next/image"] {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Ensure background images are sharp */
+.bg-img {
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* True Healthcare section background color */
+.cta.bg-primary {
+  background-color: #21cdc0 !important;
+}
